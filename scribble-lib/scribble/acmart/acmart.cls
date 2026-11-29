@@ -40,7 +40,7 @@
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{acmart}
-[2026/11/01 v2.21 Typesetting articles for the Association for Computing Machinery]
+[2026/11/24 v2.22 Typesetting articles for the Association for Computing Machinery]
 \def\@classname{acmart}
 \InputIfFileExists{acmart-preload-hook.tex}{%
   \ClassWarning{\@classname}{%
@@ -1900,10 +1900,17 @@
 \excludecomment{CCSXML}
 \let\@concepts\@empty
 \newcounter{@concepts}
+\let\@subject\@empty
 \newcommand\ccsdesc[2][100]{%
   \ccsdesc@parse#1~#2~~\ccsdesc@parse@end}
 \def\textrightarrow{$\rightarrow$}
 \def\ccsdesc@parse#1~#2~#3~{%
+  \g@addto@macro{\@subject}{#2}%
+  \edef\@tempa{|#3|}%
+  \edef\@tempb{||}%
+  \ifx\@tempb\@tempa\g@addto@macro{\@subject}{; }%
+  \else\g@addto@macro{\@subject}{ -> #3; }%
+  \fi
   \stepcounter{@concepts}%
   \expandafter\ifx\csname CCS@General@#2\endcsname\relax
     \expandafter\gdef\csname CCS@General@#2\endcsname{\textbullet\
@@ -2336,7 +2343,7 @@
   \hypersetup{%
     pdfauthor={\metadata@authors},
     pdftitle={\@title},
-    pdfsubject={\@concepts},
+    pdfsubject={\@subject},
     pdfkeywords={\@keywords},
     pdfcreator={LaTeX with acmart
       \csname ver@\@classname.cls\endcsname\space
