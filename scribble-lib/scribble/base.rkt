@@ -130,7 +130,7 @@
 
 ;; ----------------------------------------
 
-(provide (contract-out [author (->* (content?) () #:rest (listof content?) block?)]
+(provide (contract-out [author (-> content? content? ... block?)]
                        [author+email (->* (content? string?) (#:obfuscate? any/c) element?)]))
 
 (define (author . auths)
@@ -173,7 +173,7 @@
 (provide (contract-out
           [itemlist
            (->* () (#:style (or/c style? string? symbol? #f)) #:rest (listof items/c) itemization?)]
-          [item (->* () () #:rest (listof pre-flow?) item?)]))
+          [item (-> pre-flow? ... item?)]))
 (provide/contract
  [item? (any/c . -> . boolean?)])
 
@@ -210,7 +210,7 @@
 ;; ----------------------------------------
 
 (define elem-like-contract
-  (->* () () #:rest (listof pre-content?) element?))
+  (-> pre-content? ... element?))
 
 (provide/contract
  [linebreak (-> element?)]
