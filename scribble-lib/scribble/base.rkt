@@ -174,8 +174,7 @@
           [itemlist
            (->* () (#:style (or/c style? string? symbol? #f)) #:rest (listof items/c) itemization?)]
           [item (-> pre-flow? ... item?)]))
-(provide/contract
- [item? (any/c . -> . boolean?)])
+(provide (contract-out [item? (any/c . -> . boolean?)]))
 
 (define (itemlist #:style [style plain] . items)
   (let ([flows (let loop ([items items])
@@ -212,31 +211,25 @@
 (define elem-like-contract
   (-> pre-content? ... element?))
 
-(provide/contract
- [linebreak (-> element?)]
- [nonbreaking elem-like-contract]
- [hspace (-> exact-nonnegative-integer? element?)]
- [elem (->* ()
-            (#:style element-style?)
-            #:rest (listof pre-content?)
-            element?)]
- [italic elem-like-contract]
- [bold elem-like-contract]
- [smaller elem-like-contract]
- [larger elem-like-contract]
- [emph elem-like-contract]
- [tt elem-like-contract]
- [subscript elem-like-contract]
- [superscript elem-like-contract]
-
- [literal (->* (string?) () #:rest (listof string?) element?)]
-
- [image (->* ((or/c path-string? (cons/c 'collects (listof bytes?))))
-             (#:scale real?
-                      #:suffixes (listof (and/c string? #rx"^[.]"))
-                      #:style element-style?)
-             #:rest (listof content?)
-             image-element?)])
+(provide (contract-out
+          [linebreak (-> element?)]
+          [nonbreaking elem-like-contract]
+          [hspace (-> exact-nonnegative-integer? element?)]
+          [elem (->* () (#:style element-style?) #:rest (listof pre-content?) element?)]
+          [italic elem-like-contract]
+          [bold elem-like-contract]
+          [smaller elem-like-contract]
+          [larger elem-like-contract]
+          [emph elem-like-contract]
+          [tt elem-like-contract]
+          [subscript elem-like-contract]
+          [superscript elem-like-contract]
+          [literal (->* (string?) () #:rest (listof string?) element?)]
+          [image
+           (->* ((or/c path-string? (cons/c 'collects (listof bytes?))))
+                (#:scale real? #:suffixes (listof (and/c string? #rx"^[.]")) #:style element-style?)
+                #:rest (listof content?)
+                image-element?)]))
 
 (define hspace-cache (make-vector 100 #f))
 
