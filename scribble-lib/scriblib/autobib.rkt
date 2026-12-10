@@ -353,7 +353,9 @@
           (make-paragraph
            (paragraph-style first-block)
            (list
-            (send style bibliography-prefix i)
+            (if (object-method-arity-includes? style 'bibliography-prefix 1)
+                (send style bibliography-prefix i)
+                null)
             (make-collect-element
              bibentrytarget-style
              (list
