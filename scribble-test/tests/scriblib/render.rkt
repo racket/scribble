@@ -74,7 +74,7 @@
             [(has-skip-attr-class? keys+vals)
              `(,tag ,@(filter-body body))]
             [(has-skip-content-class? keys+vals)
-             `(,tag ,(filter-attrs keys+vals))]
+             (list tag (filter-attrs keys+vals))]
             [else
              `(,tag ,(filter-attrs keys+vals) ,@(filter-body body))])]
          [(member tag keeps)
