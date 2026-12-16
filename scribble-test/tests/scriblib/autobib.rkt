@@ -1,6 +1,6 @@
 #lang racket/base
 
-(require rackunit scriblib/autobib scribble/base scribble/core)
+(require rackunit racket/list scriblib/autobib scribble/base scribble/core)
 
 (error-print-width 2000)
 
@@ -147,3 +147,17 @@
     ;; Every bibliography row should now contain exactly one cell.
     (for ([row (in-list (table-blockss bib))])
       (check-equal? (length row) 1))))
+
+(test-case "default doi-rendering uses the breakable url style"
+  ;; LaTeX can only break a DOI across lines when it is rendered
+  ;; with the 'url style (\Snolinkurl), like url-rendering does.
+  (define (url-styled-strings c)
+    (cond [(element? c)
+           (append (if (eq? (element-style c) 'url)
+                       (list (content->string (element-content c)))
+                       '())
+                   (url-styled-strings (element-content c)))]
+          [(list? c) (append-map url-styled-strings c)]
+          [else '()]))
+  (check-equal? (url-styled-strings ((doi-rendering) "10.1145/3158140"))
+                '("10.1145/3158140")))

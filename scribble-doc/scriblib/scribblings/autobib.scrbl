@@ -505,3 +505,17 @@ name-less ``(Ed.)'' credit.
 
   @history[#:added "1.39"]
 }
+
+@defparam[doi-rendering rendering-function (-> string? any)]{
+  Accepts a DOI as a string, such as @racket["10.1145/3158140"],
+  and renders it for use in a bibliography entry.
+
+  Defaults to a function that renders the DOI as @litchar{doi:}
+  followed by the DOI, hyperlinked to @litchar{https://doi.org/} plus the DOI.
+  As with @racket[url-rendering], the DOI text uses the @racket['url] style,
+  so that LaTeX output can break a long DOI across lines.
+
+  @history[#:added "1.49"
+           #:changed "1.71" @elem{Changed the default to render the DOI text
+                                  with the @racket['url] style.}]
+}
