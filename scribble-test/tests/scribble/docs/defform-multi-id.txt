@@ -1,0 +1,22 @@
+ (require "defform-multi-id-ex.rkt")
+
+(point (x  
+        y))
+
+Control: every listed id appears in the form.
+
+(point (x  
+        y))
+
+Ids that do not appear in the form add no width to its continuation
+lines.
+
+(point (x  
+        y))
+
+Same, without a link target: the ids that do not appear are not typeset.
+
+(point x) 
+(point? y)
+
+An id that appears only in a later form is still shown there.

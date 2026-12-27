@@ -334,7 +334,9 @@
   (define-values (content ref-content) (definition-site (syntax-e kw-id) kw-id #t str))
   (cond
     [target-maker
-     (target-maker content
+     ;; An id that is not used in the form is shown nowhere, so it must not
+     ;; contribute any width or fallback content either:
+     (target-maker (if is-used? content null)
                    (lambda (tag)
                      (make-toc-target2-element
                       #f
@@ -385,10 +387,14 @@
                      kw-id/s
                      is-used?s
                      (lambda (kw-id is-used?)
-                       (define linking? (and link? (eq? form (car forms))))
-                       (if linking?
-                           (defform-site kw-id #:kind kind* #:is-used? is-used?)
-                           (to-element #:defn? #t kw-id))))
+                       (define first-form? (eq? form (car forms)))
+                       (cond
+                         [(and link? first-form?)
+                          (defform-site kw-id #:kind kind* #:is-used? is-used?)]
+                         ;; An id that is not used in the first form is not
+                         ;; shown there, with or without a link target:
+                         [(and first-form? (not is-used?)) null]
+                         [else (to-element #:defn? #t kw-id)])))
                     (list #f)))))))
           (if (null? sub-procs)
               null
